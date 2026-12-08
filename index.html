@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#292323">
+<title>NORMA — أزياء نسائية</title>
+<style>
+:root{--ink:#292323;--muted:#716b68;--accent:#8b3f4b;--paper:#fff;--soft:#f7f4f2;--line:#e9e4e1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bd7781;outline-offset:3px}
+.demo-strip{min-height:32px;padding:7px 12px;background:#292323;color:#fff;text-align:center;font-size:12px;line-height:18px}
+.container{width:min(100% - 32px,1120px);margin-inline:auto}
+.site-header{padding:25px 0 21px;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;align-items:flex-start;direction:ltr}
+.brand strong{font-size:28px;letter-spacing:.18em;line-height:1;font-weight:750}
+.brand span{margin-top:6px;color:var(--muted);font-size:12px;letter-spacing:0;direction:rtl}
+.search-wrap{position:relative;width:min(100%,350px)}
+.search-wrap input{width:100%;height:44px;border:1px solid var(--line);border-radius:3px;background:var(--soft);padding:0 14px;color:var(--ink)}
+.search-wrap input::placeholder{color:#827b77}
+.hero{margin:24px auto 22px;padding:30px 26px;background:var(--soft);border-inline-start:4px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.hero h1{font-size:clamp(24px,4vw,38px);line-height:1.25;margin:0 0 9px;font-weight:650}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+.delivery{flex:none;border:1px solid #d9c6c3;padding:10px 14px;color:var(--accent);font-size:14px;white-space:nowrap}
+.catalog{padding-bottom:48px}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink);padding:9px 16px;cursor:pointer;font-size:14px}
+.chip:hover,.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.catalog-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 16px}
+.catalog-heading h2{margin:0;font-size:22px;font-weight:650}
+#resultCount{color:var(--muted);font-size:13px}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.product-card{min-width:0}
+.product-image{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f4f1ef}
+.product-info{padding:11px 1px 0}
+.product-name{font-size:14px;line-height:1.5;margin:0 0 7px;font-weight:500;direction:ltr;text-align:right}
+.product-price{font-size:15px;font-weight:700;color:var(--ink);direction:rtl}
+.old-price{color:#817a76;text-decoration:line-through;font-size:13px;font-weight:400;margin-inline-start:8px}
+.discount{display:inline-block;margin-inline-start:7px;background:#f3e5e6;color:#7c303d;padding:2px 6px;font-size:11px;font-weight:650}
+.empty-state{grid-column:1/-1;text-align:center;padding:50px 12px;color:var(--muted)}
+.site-footer{background:var(--soft);border-top:1px solid var(--line);padding:28px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-brand{font-size:20px;letter-spacing:.14em;direction:ltr}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{color:var(--ink);text-decoration:underline;text-decoration-color:#b9aaa5;text-underline-offset:4px;font-size:14px}
+.footer-note{margin:18px 0 0;color:var(--muted);font-size:12px}
+@media(min-width:620px){.container{width:min(100% - 48px,1120px)}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}.product-name{font-size:15px}}
+@media(min-width:900px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}.site-header{padding:30px 0}.hero{margin-top:30px;padding:38px 34px}.catalog{padding-bottom:64px}}
+@media(max-width:480px){.header-inner{align-items:flex-start;flex-direction:column}.brand{align-items:flex-start}.search-wrap{width:100%}.hero{align-items:flex-start;flex-direction:column;padding:23px 18px}.delivery{white-space:normal}.catalog-heading h2{font-size:20px}.product-grid{gap:23px 11px}}
+</style>
+</head>
+<body>
+<div class="demo-strip">نسخة مقترحة من حمزة أحمد — تصميم تجريبي وليس الموقع الرسمي</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="NORMA — أزياء نسائية"><strong>NORMA</strong><span>أزياء نسائية</span></a>
+    <label class="search-wrap">
+      <span hidden>ابحثي عن منتج</span>
+      <input id="search" type="search" placeholder="ابحثي عن منتج..." aria-label="ابحثي عن منتج">
+    </label>
+  </div>
+</header>
+<main id="home" class="container">
+  <section class="hero" aria-label="معلومات التوصيل">
+    <div><h1>اختاري إطلالتك</h1><p>قطع NORMA — اكتشفي المجموعة</p></div>
+    <div class="delivery">توصيل لجميع المحافظات</div>
+  </section>
+  <section class="catalog" aria-labelledby="catalogTitle">
+    <nav class="chips" id="categories" aria-label="تصفية حسب الفئة"></nav>
+    <div class="catalog-heading"><h2 id="catalogTitle">تسوّقي المجموعة</h2><span id="resultCount" aria-live="polite"></span></div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <strong class="footer-brand">NORMA</strong>
+      <nav class="footer-links" aria-label="روابط التواصل">
+        <a href="https://wa.me/201155247358">واتساب</a>
+        <a href="https://www.instagram.com/norma.clo/">Instagram: norma.clo</a>
+      </nav>
+    </div>
+    <p class="footer-note">تصميم تجريبي مستقل، وليس الموقع الرسمي.</p>
+  </div>
+  <div class="demo-strip">نسخة مقترحة من حمزة أحمد — تصميم تجريبي وليس الموقع الرسمي</div>
+</footer>
+<script>
+const products=[
+["Bloom — Winter Plaid Balloon Pant",925,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/8A7C18A8-89A2-4ECE-BF7C-730FAB7D7D53.png"],
+["Swap — 2-in-1 Lined Pant",1150,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/BD7A692F-A259-4E35-B752-907DADB2331D.png"],
+["Layer — Thumbhole Undershirt",450,null,"Tops","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/F54007B1-6ED5-4A4A-B1B7-57FFC48069AD.png"],
+["Warp Pant – Olive Green 🫒",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/CB6693D1-1346-4036-A6A4-9F48985F4430.png"],
+["Hush — Lace High-Neck Sweatshirt",930,null,"Hoodies","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/25DAF5F7-5D1C-4530-8BBB-07E0E5C148CA.png"],
+["Winter Lace Pant",1100,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/2891F166-9367-4467-A566-8D11055B1FB9.png"],
+["Shift Pant – Grey Plaid",1150,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/C71C7F6A-7090-42CD-B257-C50DB1D27296.jpg"],
+["Napoleon Hoodie (Oversized)",950,null,"Hoodies","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/88F7DC03-E52B-4B1F-99CD-0207E319D75D.png"],
+["Warp Pant – Bundle Offers 🔥 All Colors",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/1C78B982-15C5-4620-A7A8-742AEBA46044.png"],
+["Warp Pant – Dark Brown 🟤",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/1C78B982-15C5-4620-A7A8-742AEBA46044.png"],
+["NORMA BAG | Navy Leather Chain Shoulder Bag",650,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/CD2C8C7D-8B31-47ED-BE58-3FE495F74628.png"],
+["NORMA BAG | Brown Leather Chain Shoulder Bag",650,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/58EC7610-C827-4DBD-8D99-BBF9A4F99332.png"],
+["NORMA BAG | Black Leather Chain Shoulder Bag",650,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/E852BD0C-5DEA-40D3-B8F4-771B7F631EF2.png"],
+["Warp Pant – light gray",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/rn-image_picker_lib_temp_12a0f2a5-4348-4d81-8707-8851fed2a6a2.jpg"],
+["Warp Pant – black",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/rn-image_picker_lib_temp_6dc29c02-773c-4978-a5b3-d53b0b1ba8a3.jpg"],
+["Warp Pant – Navy",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/8A4BF31A-F58F-4B77-8581-EC4B1EE93D1C.png"],
+["Draped Wide-Leg Pants – Brown",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/rn-image_picker_lib_temp_02a9707f-792c-4f55-b6f2-9e6d8d29b2cc.jpg"],
+["Draped Wide-Leg Pants – Beige",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/rn-image_picker_lib_temp_2f918ee7-f0e0-4567-a91f-960eaeaac2b5.jpg"],
+["Draped Wide-Leg Pants – Navy",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/918B5F07-D2E5-474C-BF97-C23169B505D1.png"],
+["Draped Wide-Leg Pants – Black",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/rn-image_picker_lib_temp_68826203-137e-4213-87cb-8fed48f2d66e.jpg"],
+["Draped Wide-Leg Pants – Light Grey",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/rn-image_picker_lib_temp_dafb20fe-3c2f-4fb3-a80c-aaaa589bbef6.jpg"],
+["Washed Leaf Denim Wide-Leg Pants",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/6703AE79-3FCE-46A6-B5B0-F109A9AEBBAA.png"],
+["Draped Wide-Leg Pants – Charcoal Grey",999,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/11D266F6-0E2A-4D2C-A405-A729D175305F.png"],
+["Dress beige 🦌",800,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/21EDDBCC-EF63-4C78-960F-A8B21619090C.png"],
+["Linen Lace Pants – pink",600,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/28D624F1-3ED5-407E-A851-AAA5850D49B6.png"],
+["Embroidered Oversized Shirt Dress – baby blue",950,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/9D2AF5AB-7C74-4910-95E6-D9880E0B65A4.png"],
+["Embroidered Oversized Shirt Dress – pink",950,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/D79DF91B-DA10-4041-BE54-233036D8DDA0.png"],
+["Embroidered Oversized Shirt Dress – Burgundy",950,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/FADEE7B1-15A9-406B-BCD7-DE5987F30D2A.png"],
+["Embroidered Oversized Shirt Dress – Black",950,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/E4FAE39A-4D4C-4AE4-8FA0-138AE579F428.png"],
+["Embroidered Oversized Shirt Dress – yellow",950,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/DB7E0AD2-841E-48C5-B966-F89238BFB720.png"],
+["Printed Poncho Blouse – black",590,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/67C91E2B-980E-40A2-AE47-8375913F796F.png"],
+["Printed Poncho Blouse – Burgundy",590,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/1272BB35-B33E-4CFC-BC21-2DED34F4E416.png"],
+["Oversized Linen Shirt Dress – yellow",899,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/C0978CBC-8077-4D83-B606-909AA1250906.jpg"],
+["Oversized Linen Shirt Dress – pink",899,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/526752F4-A4B6-4EAF-BF97-6639EC455648.png"],
+["Oversized Linen Shirt Dress – Black",899,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/7EA6F54D-8011-4F13-BC4B-B164CED1790C.png"],
+["Oversized Linen Shirt Dress – Olive Green",899,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/8AFA2597-D27E-40AB-8432-C22CD11E7644.png"],
+["Polka Dot Wide Leg Pants – brown",450,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/DF77048D-3F88-44B5-9D2E-BA31940864D2.png"],
+["Polka Dot Wide Leg Pants – black",450,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/058EA909-F0AC-426D-A603-149FDC122416.png"],
+["Polka Dot Wide Leg Pants – white",450,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/8444EE89-4FCC-4613-9894-D95FBB1CB740.jpg"],
+["Polka Dot Wide Leg Pants – Baby Pink",600,null,"","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/2EDD3FE9-8968-4E21-9B10-BFE77D071E72.png"],
+["Linen Lace Pants – beige",600,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/C0455563-15A4-48CC-8A25-63A809A2D43B.png"],
+["Linen Lace Pants – Brown",600,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/3861395E-022B-4A0E-8311-14D881FE71C0.png"],
+["Linen Lace Pants – Black",600,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/A2900820-D9EF-45AC-B47D-73E73B79FFCD.png"],
+["Linen Lace Pants – Grey",600,null,"Pants","https://cdn.shopify.com/s/files/1/0673/9361/8019/files/07E715F4-D477-45F4-A3F8-672B0ADF46CD.png"]
+];
+const categories=["All","Pants","Hoodies","Tops","Blouses","Dresses","Bags"];
+const categoryOf=([title,,,given])=>{
+ if(given)return given;
+ const t=title.toLowerCase();
+ if(t.includes("bag"))return "Bags";
+ if(t.includes("dress"))return "Dresses";
+ if(t.includes("blouse")||t.includes("poncho"))return "Blouses";
+ if(t.includes("hoodie")||t.includes("sweatshirt"))return "Hoodies";
+ if(t.includes("pant"))return "Pants";
+ return "Tops";
+};
+let selectedCategory="All",query="";
+const categoryNav=document.getElementById("categories");
+const grid=document.getElementById("productGrid");
+const count=document.getElementById("resultCount");
+categories.forEach(category=>{
+ const button=document.createElement("button");
+ button.type="button";button.className="chip";button.textContent=category;
+ button.setAttribute("aria-pressed",category===selectedCategory);
+ button.addEventListener("click",()=>{
+  selectedCategory=category;
+  categoryNav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===category)));
+  render();
+ });
+ categoryNav.append(button);
+});
+function render(){
+ const shown=products.filter(product=>(selectedCategory==="All"||categoryOf(product)===selectedCategory)&&product[0].toLowerCase().includes(query));
+ count.textContent=`${shown.length} قطعة`;
+ grid.replaceChildren();
+ if(!shown.length){const empty=document.createElement("p");empty.className="empty-state";empty.textContent="لا توجد منتجات مطابقة.";grid.append(empty);return}
+ shown.forEach(([title,price,oldPrice,,image])=>{
+  const card=document.createElement("article");card.className="product-card";
+  const img=document.createElement("img");img.className="product-image";img.src=image;img.alt=title;img.loading="lazy";img.decoding="async";
+  const info=document.createElement("div");info.className="product-info";
+  const name=document.createElement("h3");name.className="product-name";name.textContent=title;
+  const priceLine=document.createElement("div");priceLine.className="product-price";priceLine.textContent=`${price} جنيه`;
+  if(oldPrice){
+   const old=document.createElement("span");old.className="old-price";old.textContent=`${oldPrice} جنيه`;priceLine.append(old);
+   const discount=document.createElement("span");discount.className="discount";discount.textContent=`خصم ${Math.round((oldPrice-price)/oldPrice*100)}٪`;priceLine.append(discount);
+  }
+  info.append(name,priceLine);card.append(img,info);grid.append(card);
+ });
+}
+document.getElementById("search").addEventListener("input",event=>{query=event.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>
